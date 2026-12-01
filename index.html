@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para Luna 🖤</title>
+
+  <!-- Tipografías gótico-elegantes y modernas -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Carrusel de fondo en blanco y negro -->
+  <div id="bg-carousel" class="bg-carousel" aria-hidden="true">
+    <div class="bg-slide active"></div>
+    <div class="bg-slide"></div>
+  </div>
+  <div class="bg-vignette" aria-hidden="true"></div>
+
+  <!-- Fondo animado de cielo nocturno y partículas -->
+  <canvas id="night-sky" aria-hidden="true"></canvas>
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <!-- Pantalla de apertura (Sobre / Sello Lunar) -->
+  <section id="intro-overlay" class="intro-overlay" aria-label="Apertura de la carta">
+    <div class="intro-content">
+      <div class="moon-crest" aria-hidden="true">
+        <svg viewBox="0 0 120 120" class="moon-svg">
+          <defs>
+            <radialGradient id="moonGrad" cx="35%" cy="35%" r="65%">
+              <stop offset="0%" stop-color="#ffffff" />
+              <stop offset="55%" stop-color="#cbd5e1" />
+              <stop offset="100%" stop-color="#475569" />
+            </radialGradient>
+          </defs>
+          <circle cx="60" cy="60" r="46" fill="none" stroke="rgba(226,232,240,0.2)" stroke-width="1" stroke-dasharray="3 5" />
+          <path
+            d="M72 22A38 38 0 1 0 98 84A30 30 0 1 1 72 22Z"
+            fill="url(#moonGrad)"
+          />
+        </svg>
+      </div>
+
+      <p class="intro-kicker">UNA NOCHE PARA TI</p>
+      <h1 class="intro-title">Luna</h1>
+      <p class="intro-subtitle">Toca el sello para abrir</p>
+
+      <button id="open-letter-btn" class="wax-seal-btn" type="button" aria-label="Abrir carta para Luna">
+        <span class="seal-ring"></span>
+        <span class="seal-core">
+          <svg viewBox="0 0 24 24" class="seal-icon" aria-hidden="true">
+            <path
+              fill="currentColor"
+              d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5C2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3C19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
+            />
+          </svg>
+        </span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Contenido principal de la carta -->
+  <main id="main-content" class="main-content hidden" aria-hidden="true">
+    <!-- Cabecera -->
+    <header class="hero reveal">
+      <div class="moon-phases" aria-hidden="true">
+        <span class="phase p-new"></span>
+        <span class="phase p-crescent"></span>
+        <span class="phase p-half"></span>
+        <span class="phase p-full"></span>
+        <span class="phase p-half flip"></span>
+        <span class="phase p-crescent flip"></span>
+        <span class="phase p-new"></span>
+      </div>
+
+      <p class="hero-tag">BAJO EL MISMO CIELO</p>
+      <h2 class="hero-title">Para Luna</h2>
+    </header>
+
+    <!-- Sección de la Carta (Aquí irá tu mensaje personalizado) -->
+    <section class="letter-section reveal" aria-labelledby="letter-heading">
+      <article class="vellum-card">
+        <!-- Ornamentos góticos en las esquinas -->
+        <span class="corner tl" aria-hidden="true"></span>
+        <span class="corner tr" aria-hidden="true"></span>
+        <span class="corner bl" aria-hidden="true"></span>
+        <span class="corner br" aria-hidden="true"></span>
+
+        <header class="letter-header">
+          <span class="letter-date" id="letter-date">Diciembre · De noche</span>
+          <h3 id="letter-heading" class="letter-salutation">Hola, Luna:</h3>
+        </header>
+
+        <div class="letter-body" id="letter-body">
+          <p>
+            ¿Cómo estás? Espero que estés bien. No soy mucho de regalos, la verdad; sinceramente te escribo esto sobrepensando si soy muy intenso o no. Sos mi amiga, no te conozco bien aún, lo sé, pero créeme que te tengo cariño en el poco tiempo que llevo conociéndote.
+          </p>
+          <p>
+            Me gustan los pequeños detalles, sabes cómo soy jajaja. Pero bueno, te hago esta carta porque es un regalo único, que te aseguro que nunca te han dado; es algo que sale de mi corazón.
+          </p>
+          <p>
+            Solo quería decirte que te quiero, mija, y que sos una gran amiga. Y bueno, eso es todo, no tengo más que decir jajaja. ¡Te quiero!
+          </p>
+        </div>
+
+        <footer class="letter-footer">
+          <p class="letter-signoff">Con cariño,</p>
+          <p class="letter-signature" id="letter-signature">Lázaro</p>
+        </footer>
+      </article>
+    </section>
+
+    <!-- Detalle interactivo final -->
+    <section class="constellation-section reveal" aria-label="Detalle final">
+      <div class="wish-box">
+        <p class="wish-label">UN ÚLTIMO DETALLE</p>
+        <button id="moon-wish-btn" class="moon-wish-btn" type="button">
+          <span>Toca la luna</span>
+          <span class="btn-moon" aria-hidden="true">🌙</span>
+        </button>
+        <p id="wish-message" class="wish-message" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <p>🖤 Para Luna · Sweater Weather Edition</p>
+    </footer>
+  </main>
+
+  <!-- Reproductor flotante para Sweater Weather -->
+  <aside class="music-player" aria-label="Reproductor de música">
+    <audio id="bg-audio" loop preload="metadata">
+      <source src="assets/sweater-weather.mp3" type="audio/mpeg" />
+    </audio>
+
+    <button id="play-toggle" class="player-btn" type="button" aria-label="Reproducir o pausar Sweater Weather">
+      <span class="vinyl" id="vinyl-disc" aria-hidden="true"></span>
+      <span class="play-state" id="play-icon">▶</span>
+    </button>
+
+    <div class="player-info">
+      <span class="track-name">Sweater Weather</span>
+      <span class="track-artist" id="track-status">The Neighbourhood · Toca para sonar</span>
+    </div>
+
+    <div class="eq-bars" id="eq-bars" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </div>
+  </aside>
+
+  <script src="script.js"></script>
+</body>
+</html>
